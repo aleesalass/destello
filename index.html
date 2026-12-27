@@ -1,8 +1,41 @@
-<!doctype html>
-<html lang="es"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DeSTELLO · Enero 2027</title><meta name="theme-color" content="#07090d">
-<link rel="icon" href="mark.png"><meta name="description" content="31 días de hábitos. Marca los tuyos, mira crecer tu Destello y descarga la imagen de cada día."><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:title" content="DeSTELLO · Enero 2027"><meta property="og:description" content="31 días de hábitos. Marca los tuyos, mira crecer tu Destello y descarga la imagen de cada día."><meta property="og:image" content="https://aleesalass.github.io/destello/compartir.jpg"><meta property="og:url" content="https://aleesalass.github.io/destello/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Estrella de DeSTELLO sobre un cielo nocturno"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="DeSTELLO">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-<body><noscript><p>DeSTELLO necesita JavaScript para guardar y mostrar tus hábitos.</p></noscript><header><div class="wrap"><strong><img src="mark.png" alt=""><span class="nombre"><span class="fino">De</span>STELLO</span></strong><nav></nav><div id="actions"></div></div></header>
-<div id="status" role="status"></div><main class="wrap"></main><dialog aria-labelledby="title"></dialog><div id="toast" role="status" hidden></div>
-<script src="icons.js"></script><script src="domain.js"></script><script src="scene.js"></script><script src="ambient.js"></script><script src="content.js"></script><script src="reveal.js"></script><script src="intro.js"></script><script src="ui.js"></script><script src="register.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeSTELLO se ha mudado</title>
+<meta name="description" content="El reto de enero de 2027 tiene nueva dirección.">
+<link rel="canonical" href="https://destello2027.github.io/">
+<meta property="og:title" content="DeSTELLO">
+<meta property="og:url" content="https://destello2027.github.io/">
+<meta property="og:image" content="https://destello2027.github.io/compartir.jpg">
+<style>
+:root{color-scheme:dark;font:17px/1.55 "Segoe UI",system-ui,sans-serif;background:#07090d;color:#f4f7fa}
+body{margin:0;min-height:100vh;display:grid;align-content:center;padding:32px clamp(24px,9vw,140px);box-sizing:border-box}
+h1{font-size:clamp(2.6rem,9vw,5.5rem);line-height:1;letter-spacing:-.04em;font-weight:200;margin:0 0 24px}h1 b{font-weight:800;display:block}
+p{max-width:34em;margin:0 0 24px;color:#b6c0cd}
+a,button{display:inline-block;box-sizing:border-box;font:inherit;font-weight:600;min-height:52px;padding:12px 26px;border-radius:16px;margin:0 10px 12px 0;cursor:pointer;text-decoration:none}
+a{background:#f2f5f8;color:#07090d;border:1px solid #f2f5f8}button{background:#ffffff14;color:inherit;border:1px solid #ffffff40}
+:focus-visible{outline:3px solid #9fd0ff;outline-offset:3px}[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>DeSTELLO <b>se ha mudado</b></h1>
+<p id="datos" hidden>En este navegador hay progreso guardado. Descarga tu copia y, en la nueva dirección, abre Menú → Copia de seguridad para importarla.</p>
+<button id="copia" type="button" hidden>Descargar mi copia</button>
+<a href="https://destello2027.github.io/">Ir a destello2027.github.io</a>
+</main>
+<script>
+// El progreso se guarda por dirección: quien no tenga nada aquí pasa directamente; quien tenga, se lleva antes su copia.
+let guardado=null
+try{guardado=localStorage.getItem('destello-v3-2027')}catch{}
+if(guardado===null)location.replace('https://destello2027.github.io/')
+else{
+ const boton=document.querySelector('#copia');boton.hidden=document.querySelector('#datos').hidden=false
+ boton.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([guardado],{type:'application/json'}));a.download='enero-2027.json';a.click()}
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})
+</script>
+</body>
+</html>
